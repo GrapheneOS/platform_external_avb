@@ -146,6 +146,19 @@ python_binary_host {
     compile_multilib: "first",
 }
 
+// avbtool looks for avb_openssl next to itself and falls back to the openssl from PATH. Make
+// avb_openssl available to otatools.zip, which it isn't visible to.
+cc_genrule {
+    name: "avb_openssl_for_otatools",
+    host_supported: true,
+    device_supported: false,
+    compile_multilib: "first",
+    srcs: [":avb_openssl"],
+    out: ["avb_openssl"],
+    cmd: "cp $(in) $(out)",
+    visibility: ["//build/make/tools/otatools_package"],
+}
+
 // Default common to both standard and baremetal versions of libavb.
 cc_defaults {
     name: "libavb_base_defaults",
